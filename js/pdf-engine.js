@@ -76,7 +76,7 @@
 
       const ranges = rangesStr.split(',').map(r => r.trim());
       onProgress?.(45, 'Segmenting pages...');
-      
+
       for (let i = 0; i < ranges.length; i++) {
         const range = ranges[i];
         if (!range) continue;
@@ -145,19 +145,22 @@
         onProgress?.(percent, `Optimizing image ${i + 1} of ${totalImages}...`);
 
         try {
-          const filter = obj.dict.get(this.pdfLib.PDFName.of('Filter'));
-          const isDCT = filter?.toString() === '/DCTDecode' || 
-                        (filter instanceof this.pdfLib.PDFArray && filter.toString().includes('/DCTDecode'));
-          
-          if (isDCT) {
+          const attr = name => obj.dict.get(this.pdfLib.PDFName.of(name));
+          // Only re-encode direct 8-bit RGB JPEGs without extra PDF masks or transforms.
+          // Other streams keep their original data and rendering semantics.
+          if (attr('Filter')?.toString() === '/DCTDecode' &&
+              attr('ColorSpace')?.toString() === '/DeviceRGB' &&
+              attr('BitsPerComponent')?.toString() === '8' &&
+              !['Mask', 'SMask', 'Decode', 'DecodeParms', 'ImageMask'].some(attr)) {
             const rawBytes = obj.contents;
             const compressed = await this.compressImageBytes(rawBytes, quality, maxDimension);
-            
+            if (compressed.bytes.length >= rawBytes.length) continue;
+
             const newDict = obj.dict.clone(doc.context);
             newDict.set(this.pdfLib.PDFName.of('Length'), this.pdfLib.PDFNumber.of(compressed.bytes.length));
             newDict.set(this.pdfLib.PDFName.of('Width'), this.pdfLib.PDFNumber.of(compressed.width));
             newDict.set(this.pdfLib.PDFName.of('Height'), this.pdfLib.PDFNumber.of(compressed.height));
-            
+
             const newStream = this.pdfLib.PDFRawStream.of(newDict, compressed.bytes);
             doc.context.assign(ref, newStream);
             compressedCount++;
@@ -173,9 +176,12 @@
         addOriginalMetadata: false
       });
 
-      onProgress?.(100, 'Compression completed!');
+      const output = new Blob([compressedBytes], { type: 'application/pdf' });
+      const keptOriginal = output.size >= file.size;
+      onProgress?.(100, 'PDF size checked.');
       return {
-        blob: new Blob([compressedBytes], { type: 'application/pdf' }),
+        blob: keptOriginal ? file : output,
+        keptOriginal,
         imagesProcessed: totalImages,
         imagesCompressed: compressedCount
       };
@@ -191,23 +197,23 @@
           URL.revokeObjectURL(url);
           let width = img.width;
           let height = img.height;
-          
+
           if (width > maxDimension || height > maxDimension) {
             if (width > height) {
-              height = Math.round((height * maxDimension) / width);
+              height = Math.max(1, Math.round((height * maxDimension) / width));
               width = maxDimension;
             } else {
-              width = Math.round((width * maxDimension) / height);
+              width = Math.max(1, Math.round((width * maxDimension) / height));
               height = maxDimension;
             }
           }
-          
+
           const canvas = document.createElement('canvas');
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
-          
+
           canvas.toBlob((resultBlob) => {
             if (!resultBlob) {
               reject(new Error('Canvas conversion returned null'));
@@ -233,54 +239,28 @@
       });
     }
 
-    // 4. PROTECT PDF (ENCRYPT)
+    // Encrypt an unprotected document without uploading it or persisting credentials.
     async protectPDF(file, password, onProgress) {
-      const ok = await this.init();
-      if (!ok) throw new Error('PDF library is not loaded.');
-      if (!password) throw new Error('Password cannot be empty.');
-
-      onProgress?.(30, 'Decrypting workspace catalog...');
-      const fileBytes = await file.arrayBuffer();
-      const doc = await this.pdfLib.PDFDocument.load(fileBytes);
-
-      onProgress?.(60, 'Enforcing 128-bit encryption keys...');
-      doc.encrypt({
-        userPassword: password,
-        ownerPassword: password,
-        permissions: {
-          printing: 'highResolution',
-          modifying: false,
-          copying: false,
-          annotating: false,
-          fillingForms: false,
-          contentAccessibility: true,
-          documentAssembly: false
-        }
-      });
-
-      const encryptedBytes = await doc.save();
-      onProgress?.(100, 'Document protected!');
-      return new Blob([encryptedBytes], { type: 'application/pdf' });
-    }
-
-    // 5. UNLOCK PDF
-    async unlockPDF(file, password, onProgress) {
-      const ok = await this.init();
-      if (!ok) throw new Error('PDF library is not loaded.');
-
-      onProgress?.(40, 'Decrypting PDF catalog keys...');
-      const fileBytes = await file.arrayBuffer();
-      
-      try {
-        const doc = await this.pdfLib.PDFDocument.load(fileBytes, { password });
-        onProgress?.(70, 'Stripping permission envelopes...');
-        const decryptedBytes = await doc.save(); // save removes encryption headers when loaded with key
-        
-        onProgress?.(100, 'Unlocked!');
-        return new Blob([decryptedBytes], { type: 'application/pdf' });
-      } catch (err) {
-        throw new Error('Incorrect password. Failed to decrypt PDF.');
+      if (!await this.init()) throw new Error('The PDF encryption library did not load. Try again online.');
+      if (!window.crypto?.getRandomValues) throw new Error('A secure browser context is required.');
+      const length = new TextEncoder().encode(password ?? '').length;
+      if (length < 8 || length > 127 || !password.trim()) {
+        throw new Error('Use a password of at least 8 and at most 127 UTF-8 bytes.');
       }
+
+      onProgress?.(30, 'Reading the document…');
+      const doc = await this.pdfLib.PDFDocument.load(await file.arrayBuffer());
+      if (typeof doc.encrypt !== 'function') {
+        throw new Error('The encryption library is unavailable. No file was exported.');
+      }
+
+      const random = window.crypto.getRandomValues(new Uint8Array(24));
+      const ownerPassword = Array.from(random, byte => byte.toString(16).padStart(2, '0')).join('');
+      onProgress?.(70, 'Encrypting the document…');
+      doc.encrypt({ algorithm: 'AES-256', userPassword: password, ownerPassword });
+      const bytes = await doc.save();
+      onProgress?.(100, 'Protected copy ready.');
+      return new Blob([bytes], { type: 'application/pdf' });
     }
 
     // 6. ROTATE PDF

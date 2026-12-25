@@ -1,37 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
+
   <meta charset="UTF-8">
+  <script src="/js/transfer.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Compress PDF Online Free - Reduce PDF Size - ToolTari</title>
-  <meta name="description" content="Reduce your PDF file size online for free. Compress PDF documents locally inside your browser memory for maximum data safety. No quality loss.">
+  <title>Compress a PDF | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script async custom-element="amp-auto-ads"
-          src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js">
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Compress PDF Online Free",
-    "description": "Reduce PDF file size without losing quality client-side in browser.",
-    "url": "https://tooltari.netlify.app/pdf-tools/compress-pdf",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "All modern browsers (Windows, macOS, iOS, Android, Linux)",
-    "browserRequirements": "Requires JavaScript enabled.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
   <style>
     /* Premium file preview card */
     .file-preview-card {
@@ -104,6 +83,8 @@
       user-select: none;
       text-align: left;
     }
+    .compression-card { width: 100%; text-align: left; }
+
     .compression-card:hover {
       border-color: #cbd5e1;
       transform: translateY(-2px);
@@ -116,7 +97,7 @@
       background-color: rgba(0, 97, 255, 0.01);
       box-shadow: 0 10px 15px -3px rgba(0, 97, 255, 0.05);
     }
-    
+
     .compression-radio {
       width: 20px;
       height: 20px;
@@ -148,7 +129,8 @@
     .compression-card-content {
       flex-grow: 1;
     }
-    .compression-card-content h4 {
+    .compression-card-content strong {
+      display: block;
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-dark);
@@ -157,21 +139,24 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .compression-card-content p {
+    .compression-card-content .hint {
+      display: block;
       font-size: 0.875rem;
       color: var(--text-light);
       line-height: 1.4;
       margin-bottom: 0.5rem;
     }
     .compression-card-content .estimated-size {
+      display: block;
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-light);
     }
     .compression-card.active .compression-card-content .estimated-size {
+      display: block;
       color: #0061ff;
     }
-    
+
     .best-compression-badge {
       position: absolute;
       top: 0;
@@ -311,7 +296,7 @@
         grid-template-columns: 1.2fr 1.8fr;
       }
     }
-    
+
     .success-control-panel {
       text-align: left;
       padding-right: 1rem;
@@ -333,7 +318,7 @@
     .success-control-panel .size-transition strong {
       color: #0061ff;
     }
-    
+
     .download-action-row {
       display: flex;
       gap: 0.75rem;
@@ -378,7 +363,7 @@
       background: #f8fafc;
       border-color: #cbd5e1;
     }
-    
+
     .privacy-notice-text {
       font-size: 0.8rem;
       color: var(--text-light);
@@ -387,7 +372,7 @@
       padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--border-color);
     }
-    
+
     .success-navigation-block {
       display: flex;
       flex-direction: column;
@@ -425,7 +410,7 @@
     .success-nav-link:hover i {
       color: #0061ff;
     }
-    
+
     .success-preview-column {
       background: #f1f5f9;
       border: 1px solid var(--border-color);
@@ -475,11 +460,20 @@
       margin-bottom: 1.5rem;
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Compare browser-based PDF compression options. Embedded JPEG quality may decrease; if the output is not smaller, keep the original.">
+  <link rel="canonical" href="https://tooltari.netlify.app/pdf-tools/compress-pdf">
+  <meta property="og:title" content="Compress a PDF | ToolTari">
+  <meta property="og:description" content="Compare browser-based PDF compression options. Embedded JPEG quality may decrease; if the output is not smaller, keep the original.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/pdf-tools/compress-pdf">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Compress a PDF","description":"Compare browser-based PDF compression options. Embedded JPEG quality may decrease; if the output is not smaller, keep the original.","url":"https://tooltari.netlify.app/pdf-tools/compress-pdf","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript."}
+  </script>
 </head>
 <body>
-  <amp-auto-ads type="adsense"
-          data-ad-client="ca-pub-3097658772821429">
-  </amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -488,21 +482,25 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="tool-workspace">
-    
+
     <div class="breadcrumb">
       <a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>PDF Tools</span> <i class="fa-solid fa-chevron-right"></i> <span>Compress PDF</span>
     </div>
@@ -520,20 +518,7 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429"
-           crossorigin="anonymous"></script>
-      <!-- tooltari netlify antigravity1 -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="3175027470"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
+
 
     <div id="uploadPanel" class="dropzone">
       <div class="dropzone-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
@@ -564,35 +549,35 @@
       <!-- Option Cards -->
       <div class="compression-options-grid">
         <!-- High Card -->
-        <div class="compression-card active" data-level="extreme" id="cardExtreme">
-          <span class="best-compression-badge">Best compression</span>
-          <div class="compression-radio"></div>
-          <div class="compression-card-content">
-            <h4>High</h4>
-            <p>Smallest size, standard quality</p>
-            <div class="estimated-size" id="estExtremeSize">Estimated -</div>
-          </div>
-        </div>
+        <button type="button" class="compression-card active" data-level="extreme" id="cardExtreme" aria-pressed="true">
+          <span class="best-compression-badge">Lowest quality</span>
+          <span class="compression-radio" aria-hidden="true"></span>
+          <span class="compression-card-content">
+            <strong>High</strong>
+            <span class="hint">Lower JPEG quality</span>
+            <span class="estimated-size" id="estExtremeSize">Compare file size after export</span>
+          </span>
+        </button>
 
         <!-- Medium Card -->
-        <div class="compression-card" data-level="recommended" id="cardRecommended">
-          <div class="compression-radio"></div>
-          <div class="compression-card-content">
-            <h4>Medium</h4>
-            <p>Medium size, better quality</p>
-            <div class="estimated-size" id="estRecommendedSize">Estimated -</div>
-          </div>
-        </div>
+        <button type="button" class="compression-card" data-level="recommended" id="cardRecommended" aria-pressed="false">
+          <span class="compression-radio" aria-hidden="true"></span>
+          <span class="compression-card-content">
+            <strong>Medium</strong>
+            <span class="hint">Balanced JPEG quality</span>
+            <span class="estimated-size" id="estRecommendedSize">Compare file size after export</span>
+          </span>
+        </button>
 
         <!-- Low Card -->
-        <div class="compression-card" data-level="low" id="cardLow">
-          <div class="compression-radio"></div>
-          <div class="compression-card-content">
-            <h4>Low</h4>
-            <p>Larger size, highest quality</p>
-            <div class="estimated-size" id="estLowSize">Estimated -</div>
-          </div>
-        </div>
+        <button type="button" class="compression-card" data-level="low" id="cardLow" aria-pressed="false">
+          <span class="compression-radio" aria-hidden="true"></span>
+          <span class="compression-card-content">
+            <strong>Low</strong>
+            <span class="hint">Higher JPEG quality</span>
+            <span class="estimated-size" id="estLowSize">Compare file size after export</span>
+          </span>
+        </button>
       </div>
 
       <div class="alert-error" id="errorAlert" style="display:none">
@@ -607,12 +592,12 @@
 
     <div id="progressPanel" class="processing-dashboard" style="display:none; text-align: center;">
       <h2 style="font-family: var(--font-title); font-size: 2.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1.5rem;">Compress a PDF</h2>
-      
+
       <!-- Premium Cloud-PDF animation wrapper -->
       <div class="progress-cloud-animation">
         <svg class="animated-cloud-left" viewBox="0 0 24 24" fill="none" stroke="#bfdbfe" stroke-width="2"><path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.48 0-.96.06-1.41.17A5.5 5.5 0 0 0 5 13c0 3 2.5 5 5.5 5h7z" fill="#eff6ff"/></svg>
         <svg class="animated-cloud-right" viewBox="0 0 24 24" fill="none" stroke="#bfdbfe" stroke-width="2"><path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.48 0-.96.06-1.41.17A5.5 5.5 0 0 0 5 13c0 3 2.5 5 5.5 5h7z" fill="#eff6ff"/></svg>
-        
+
         <div class="animated-doc-icon">
           <i class="fa-solid fa-file-pdf"></i>
         </div>
@@ -635,45 +620,42 @@
       <div class="success-split-layout">
         <!-- Left Side Control Panel -->
         <div class="success-control-panel">
-          <h3>Your compressed PDF is ready</h3>
+          <h3 id="pdfResultTitle" role="status">Your PDF result is ready</h3>
           <div class="size-transition">
             <span id="labelSuccessOrigSize">-</span> &rarr; <strong id="labelSuccessCompSize">-</strong>
           </div>
-          
+
           <div class="download-action-row">
             <a id="downloadAnchor" class="btn-download-premium">
               <i class="fa-solid fa-download"></i> Download
             </a>
-            <button class="btn-link-action" id="btnCopyDownloadLink" title="Copy Download Link">
-              <i class="fa-solid fa-link"></i>
-            </button>
           </div>
-          
+
           <div class="privacy-notice-text">
-            Your file remains 100% private and secure. It is processed locally inside your browser memory and never uploaded to any server.
+            ToolTari processes this file in your browser without uploading it.
           </div>
-          
+
           <div class="success-navigation-block">
             <div class="success-navigation-title">Continue working with your PDF. It's free.</div>
-            <a href="/pdf-tools/rotate-pdf.html" class="success-nav-link">
+            <a href="/pdf-tools/rotate-pdf" class="success-nav-link">
               <i class="fa-solid fa-rotate"></i> Edit PDF / Rotate pages
             </a>
-            <a href="/pdf-tools/split-pdf.html" class="success-nav-link">
+            <a href="/pdf-tools/split-pdf" class="success-nav-link">
               <i class="fa-solid fa-scissors"></i> PDF converter / Split PDF
             </a>
-            <a href="/pdf-tools/merge-pdf.html" class="success-nav-link">
+            <a href="/pdf-tools/merge-pdf" class="success-nav-link">
               <i class="fa-solid fa-object-group"></i> Merge PDFs
             </a>
-            <a href="/pdf-tools/delete-pages.html" class="success-nav-link">
+            <a href="/pdf-tools/delete-pages" class="success-nav-link">
               <i class="fa-solid fa-trash-can"></i> Organize pages / Delete pages
             </a>
           </div>
-          
-          <a href="javascript:location.reload()" class="success-nav-link" style="color: var(--text-light); font-weight: 500; font-size: 0.9rem; margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+
+          <button type="button" id="btnRestart" class="success-nav-link" style="color: var(--text-light); font-weight: 500; font-size: 0.9rem; margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
             <i class="fa-solid fa-rotate-left"></i> Compress another PDF
-          </a>
+          </button>
         </div>
-        
+
         <!-- Right Side Scrolling Page Previewer -->
         <div class="success-preview-column">
           <div class="preview-header-bar">
@@ -681,11 +663,8 @@
               <i class="fa-solid fa-file-pdf" style="color: var(--primary);"></i>
               <span id="previewFilenameText">file_compressed.pdf</span>
             </div>
-            <button class="btn-remove-file" style="padding: 0; font-size: 0.9rem;" title="Edit name" onclick="alert('Rename functionality: Click download to save with your custom name!')">
-              <i class="fa-solid fa-pen"></i>
-            </button>
           </div>
-          
+
           <div id="pdfPagesPreviewContainer" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
             <!-- Rendered canvases will be injected here -->
           </div>
@@ -693,29 +672,16 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429"
-           crossorigin="anonymous"></script>
-      <!-- 5 tooltari -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="6733596163"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
+
 
     <article class="tool-info-article">
       <div class="info-block">
         <h2>How to Compress PDF files</h2>
         <ol>
           <li>Drag your PDF into the zone or click <strong>Select File</strong>.</li>
-          <li>Check file parameters, then click on <strong>Compress PDF Now</strong>.</li>
-          <li>The script scans and strips excess stream nodes locally in your browser.</li>
-          <li>Save the resulting smaller PDF to your computer.</li>
+          <li>Check file parameters, then click <strong>Compress</strong>.</li>
+          <li>The tool tries to optimize compatible JPEGs embedded in the document and compares the final file size.</li>
+          <li>Download the result. ToolTari keeps the original when an export would not be smaller.</li>
         </ol>
       </div>
 
@@ -724,43 +690,19 @@
         <div class="faq-grid">
           <details class="faq-item" open>
             <summary>Will I lose text formatting or image quality?</summary>
-            <p>No. Our tool focuses on optimizing the PDF's internal catalog stream structure and flattening unnecessary elements. It does not aggressively downsample image resolutions, so your documents remain crisp and readable.</p>
+            <p>Text remains text. The tool can reduce the quality or resolution of compatible JPEGs inside the PDF. Check the result before replacing your original.</p>
           </details>
           <details class="faq-item">
             <summary>Are my documents private?</summary>
-            <p>Absolutely. ToolTari runs natively on your machine's browser memory. Your files are never uploaded or shared.</p>
+            <p>The file is processed locally. The browser downloads the PDF library and optional preview code separately.</p>
           </details>
         </div>
       </div>
     </article>
 
-    <div class="adsense-slot responsive-slot" style="margin-top: 3rem;">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429"
-           crossorigin="anonymous"></script>
-      <!-- 6 -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="6360849627"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
 
-    <div class="adsense-slot responsive-slot" style="margin-top: 3rem;">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429"
-           crossorigin="anonymous"></script>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-format="autorelaxed"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="4494445635"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
+
+
 
   </main>
 
@@ -776,16 +718,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -797,7 +739,7 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/pdf-engine.js"></script>
-  
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const trigger = document.getElementById('btnActionTrigger');
@@ -805,7 +747,8 @@
       const dropzone = document.getElementById('uploadPanel');
       const cards = document.querySelectorAll('.compression-card');
       const cancelProgress = document.getElementById('btnCancelProgress');
-      
+      document.getElementById('btnRestart').addEventListener('click', () => ToolTariUI.resetWorkspace());
+
       let activeLevel = 'extreme'; // Default active card
 
       // Override ToolTariUI.showProgress to support our linear bar & percent text
@@ -814,12 +757,12 @@
         if (ToolTariUI.UI.progressPanel) {
           ToolTariUI.UI.progressPanel.style.display = 'block';
         }
-        
+
         const fill = document.getElementById('progressBarFill');
         if (fill) fill.style.width = percent + '%';
         const percentText = document.getElementById('progressPercentText');
         if (percentText) percentText.textContent = Math.round(percent) + '%';
-        
+
         const msgEl = document.getElementById('progressMessage');
         if (msgEl) msgEl.textContent = msg;
       };
@@ -827,23 +770,31 @@
       // Hook up card selection clicks
       cards.forEach(card => {
         card.addEventListener('click', () => {
-          cards.forEach(c => c.classList.remove('active'));
-          card.classList.add('active');
+          cards.forEach(choice => {
+            choice.classList.toggle('active', choice === card);
+            choice.setAttribute('aria-pressed', String(choice === card));
+          });
           activeLevel = card.getAttribute('data-level');
         });
       });
 
-      // Selection handler: render page-1 thumbnail & calculate estimates
+      let previewLibrary;
+      function getPreviewLibrary() {
+        const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+        previewLibrary ??= import(base + 'pdf.min.mjs').then(pdfjs => {
+          pdfjs.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs';
+          return pdfjs;
+        });
+        return previewLibrary;
+      }
+
+      // Selection handler: render the first-page thumbnail on demand.
       const handleFileSelected = async (file) => {
         if (!file) return;
-        
+
         document.getElementById('dashboardFileName').textContent = file.name;
         document.getElementById('dashboardFileSize').textContent = `PDF - ${ToolTariUI.formatSize(file.size)}`;
 
-        // Calculate and render estimates
-        document.getElementById('estExtremeSize').textContent = `Estimated ${ToolTariUI.formatSize(Math.round(file.size * 0.45))}`;
-        document.getElementById('estRecommendedSize').textContent = `Estimated ${ToolTariUI.formatSize(Math.round(file.size * 0.68))}`;
-        document.getElementById('estLowSize').textContent = `Estimated ${ToolTariUI.formatSize(Math.round(file.size * 0.85))}`;
 
         // Render page 1 thumbnail
         try {
@@ -851,10 +802,9 @@
           thumbnailDiv.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; color: var(--primary);"></i>';
 
           const arrayBuffer = await file.arrayBuffer();
-          const pdfjsLib = window['pdfjs-dist/build/pdf'];
-          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const pdfjsLib = await getPreviewLibrary();
 
-          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
           const page = await pdf.getPage(1);
 
           const viewport = page.getViewport({ scale: 0.25 });
@@ -866,6 +816,7 @@
           await page.render({ canvasContext: ctx, viewport: viewport }).promise;
           thumbnailDiv.innerHTML = '';
           thumbnailDiv.appendChild(canvas);
+          await pdf.destroy();
         } catch (err) {
           console.warn('Could not generate PDF thumbnail:', err);
           document.getElementById('dashboardThumbnail').innerHTML = '<i class="fa-solid fa-file-pdf"></i>';
@@ -878,6 +829,10 @@
           if (fileInput.files && fileInput.files.length > 0) {
             handleFileSelected(fileInput.files[0]);
           }
+        });
+        fileInput.addEventListener('tooltari:files', event => {
+          // Preview is optional; metadata is available immediately.
+          handleFileSelected(event.detail.files[0]);
         });
       }
 
@@ -906,72 +861,59 @@
 
           try {
             ToolTariUI.showProgress(10, 'Initializing compression engine...');
-            
+
             const result = await ToolTariPDFEngine.compressPDF(files[0], activeLevel, (percent, msg) => {
               ToolTariUI.showProgress(percent, msg);
             });
-            
+
             const compressedBlob = result.blob;
             const downloadUrl = URL.createObjectURL(compressedBlob);
-            const sizeOriginal = files[0].size;
-            const sizeCompressed = compressedBlob.size;
-
-            // Fill size transitions & details
-            document.getElementById('labelSuccessOrigSize').textContent = ToolTariUI.formatSize(sizeOriginal);
-            document.getElementById('labelSuccessCompSize').textContent = ToolTariUI.formatSize(sizeCompressed);
-            
-            // Set filenames
-            document.getElementById('previewFilenameText').textContent = files[0].name.replace(/\.[^/.]+$/, "") + '_compressed.pdf';
-            
+            const filename = result.keptOriginal ? files[0].name :
+              files[0].name.replace(/\.[^/.]+$/, '') + '_compressed.pdf';
+            document.getElementById('pdfResultTitle').textContent = result.keptOriginal
+              ? 'Already optimized: original kept'
+              : 'Smaller PDF ready';
+            document.getElementById('labelSuccessOrigSize').textContent = ToolTariUI.formatSize(files[0].size);
+            document.getElementById('labelSuccessCompSize').textContent = ToolTariUI.formatSize(compressedBlob.size);
+            document.getElementById('previewFilenameText').textContent = ToolTariUI.makeDownloadName(files[0].name, filename);
             const previewContainer = document.getElementById('pdfPagesPreviewContainer');
-            previewContainer.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-light);"><i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block;"></i> Rendering PDF Preview...</div>';
-
-            // Trigger standard success mapping (for history logger)
-            ToolTariUI.showSuccess(downloadUrl, files[0].name.replace(/\.[^/.]+$/, "") + '_compressed.pdf');
-
-            // Wire custom download & link buttons
-            const downloadAnchor = document.getElementById('downloadAnchor');
-            if (downloadAnchor) {
-              downloadAnchor.href = downloadUrl;
-              downloadAnchor.download = files[0].name.replace(/\.[^/.]+$/, "") + '_compressed.pdf';
-            }
-
-            const copyBtn = document.getElementById('btnCopyDownloadLink');
-            if (copyBtn) {
-              copyBtn.onclick = () => {
-                navigator.clipboard.writeText(downloadUrl);
-                alert('Download URL copied to clipboard!');
-              };
-            }
+            previewContainer.textContent = 'Rendering PDF preview…';
+            ToolTariUI.showSuccess(downloadUrl, filename);
 
             // Render PDF pages inside right preview column
             try {
               const arrayBuffer = await compressedBlob.arrayBuffer();
-              const pdfjsLib = window['pdfjs-dist/build/pdf'];
-              const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-              
-              previewContainer.innerHTML = '';
-              for (let i = 1; i <= pdf.numPages; i++) {
+              const pdfjsLib = await getPreviewLibrary();
+              const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
+
+              previewContainer.replaceChildren();
+              for (let i = 1; i <= Math.min(pdf.numPages, 4); i++) {
                 const page = await pdf.getPage(i);
                 const canvas = document.createElement('canvas');
                 canvas.className = 'preview-page-canvas';
+                canvas.setAttribute('aria-label', `Preview of page ${i}`);
                 previewContainer.appendChild(canvas);
-                
+
                 const ctx = canvas.getContext('2d');
                 const viewport = page.getViewport({ scale: 1.0 });
-                
+
                 const containerWidth = previewContainer.clientWidth || 450;
                 const scale = Math.min(1.5, (containerWidth - 40) / viewport.width);
                 const scaledViewport = page.getViewport({ scale });
-                
+
                 canvas.width = scaledViewport.width;
                 canvas.height = scaledViewport.height;
-                
+
                 await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise;
               }
-            } catch (renderErr) {
-              console.error('Failed to render PDF preview:', renderErr);
-              previewContainer.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-light);"><i class="fa-solid fa-triangle-exclamation"></i> Preview unavailable (PDF compressed successfully)</div>';
+              if (pdf.numPages > 4) {
+                const tip = document.createElement('p');
+                tip.textContent = 'Preview shows the first 4 pages. The download contains all pages.';
+                previewContainer.appendChild(tip);
+              }
+              await pdf.destroy();
+            } catch {
+              previewContainer.textContent = 'Preview unavailable. The PDF download is still ready.';
             }
 
           } catch (err) {
@@ -981,60 +923,6 @@
         });
       }
 
-      // Automated Integration Test Runner
-      if (window.location.search.includes('test=true')) {
-        console.log('Test mode detected. Initializing test run...');
-        
-        const banner = document.createElement('div');
-        banner.id = 'testBanner';
-        banner.style.position = 'fixed';
-        banner.style.bottom = '20px';
-        banner.style.right = '20px';
-        banner.style.background = 'var(--accent)';
-        banner.style.color = 'white';
-        banner.style.padding = '0.75rem 1.25rem';
-        banner.style.borderRadius = 'var(--radius-md)';
-        banner.style.boxShadow = 'var(--shadow-lg)';
-        banner.style.fontWeight = '600';
-        banner.style.zIndex = '9999';
-        banner.style.display = 'flex';
-        banner.style.alignItems = 'center';
-        banner.style.gap = '0.5rem';
-        banner.innerHTML = '<i class="fa-solid fa-vial-circle-check"></i> Running Automated Integration Test...';
-        document.body.appendChild(banner);
-
-        setTimeout(async () => {
-          try {
-            console.log('Fetching sample PDF...');
-            const res = await fetch('/sample.pdf');
-            if (!res.ok) throw new Error('Failed to fetch test sample.pdf from web root');
-            const blob = await res.blob();
-            
-            const testFile = new File([blob], 'sample.pdf', { type: 'application/pdf' });
-            
-            const dataTransfer = new DataTransfer();
-            dataTransfer.items.add(testFile);
-            ToolTariUI.UI.fileInput.files = dataTransfer.files;
-            ToolTariUI.UI.fileInput.dispatchEvent(new Event('change'));
-
-            // Select extreme level (High)
-            const extremeCard = document.getElementById('cardExtreme');
-            if (extremeCard) {
-              extremeCard.click();
-            }
-
-            console.log('Triggering compression click event...');
-            setTimeout(() => {
-              if (trigger) trigger.click();
-            }, 1500);
-
-          } catch (err) {
-            console.error('Test run failed:', err);
-            banner.style.background = 'var(--danger)';
-            banner.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Test Failed: ${err.message}`;
-          }
-        }, 1000);
-      }
     });
   </script>
 </body>
