@@ -1,35 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
+
   <meta charset="UTF-8">
+  <script src="/js/transfer.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Compress Image Online Free - Reduce Image Size - ToolTari</title>
-  <meta name="description" content="Reduce JPG, PNG, and WebP image file sizes online for free. Adjust quality sliders and compress images client-side for 100% data safety.">
+  <title>Compress JPG, PNG or WebP Images | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
 
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Compress an image in your browser. JPEG output uses a white background; WebP can preserve transparency.">
+  <link rel="canonical" href="https://tooltari.netlify.app/image-tools/compress-image">
+  <meta property="og:title" content="Compress JPG, PNG or WebP Images | ToolTari">
+  <meta property="og:description" content="Compress an image in your browser. JPEG output uses a white background; WebP can preserve transparency.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/image-tools/compress-image">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Compress Image Online Free",
-    "description": "Compress JPEG, PNG, and WebP images client-side inside the browser.",
-    "url": "https://tooltari.netlify.app/image-tools/compress-image",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "All modern browsers",
-    "browserRequirements": "Requires JavaScript.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    }
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Compress JPG, PNG or WebP Images","description":"Compress an image in your browser. JPEG output uses a white background; WebP can preserve transparency.","url":"https://tooltari.netlify.app/image-tools/compress-image","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript."}
   </script>
-  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
 </head>
 <body class="theme-image">
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -38,21 +32,25 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="tool-workspace">
-    
+
     <div class="breadcrumb">
       <a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Image Tools</span> <i class="fa-solid fa-chevron-right"></i> <span>Compress Image</span>
     </div>
@@ -70,15 +68,7 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="3175027470"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <div id="uploadPanel" class="dropzone dropzone-theme-image">
       <div class="dropzone-icon"><i class="fa-solid fa-file-image"></i></div>
@@ -95,7 +85,7 @@
         <label>Selected Image File</label>
         <div class="file-list" id="fileList"></div>
       </div>
-      
+
       <div class="tool-settings">
         <div class="setting-group">
           <label for="qualitySlider">Compression Quality</label>
@@ -105,12 +95,12 @@
           </div>
           <p style="font-size:0.8rem; color:var(--text-light); margin-top:0.25rem;">Lower values reduce file size more but may degrade image details.</p>
         </div>
-        
+
         <div class="alert-error" id="errorAlert" style="display:none">
           <i class="fa-solid fa-circle-exclamation"></i> <span id="errorMessage"></span>
         </div>
       </div>
-      
+
       <button id="btnActionTrigger" class="btn-action-trigger">
         <i class="fa-solid fa-compress"></i> Compress Image Now
       </button>
@@ -130,22 +120,14 @@
     <div id="successPanel" class="processing-dashboard" style="display:none">
       <div class="success-screen">
         <div class="success-icon" style="color:var(--success); background-color:rgba(16, 185, 129, 0.15)"><i class="fa-solid fa-circle-check"></i></div>
-        <h3>Image Compressed!</h3>
+        <h3 id="compressionImageTitle">Image result</h3>
         <p>Pixel streams have been successfully compiled in browser RAM.</p>
         <a id="downloadAnchor" class="btn-download" style="background-color:#10b981"><i class="fa-solid fa-download"></i> Download Compressed Image</a>
         <button onclick="location.reload()" class="btn-reset"><i class="fa-solid fa-rotate-left"></i> Compress Another Image</button>
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="6733596163"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <article class="tool-info-article">
       <div class="info-block">
@@ -187,16 +169,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -208,7 +190,7 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/image-engine.js"></script>
-  
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const trigger = document.getElementById('btnActionTrigger');
@@ -236,18 +218,21 @@
             const result = await ToolTariImageEngine.compressImage(files[0], quality, (percent, msg) => {
               ToolTariUI.showProgress(percent, msg);
             });
-            
+
             const downloadUrl = URL.createObjectURL(result.blob);
-            
+
             const sizeOriginal = files[0].size;
             const sizeCompressed = result.blob.size;
             const savings = Math.round(((sizeOriginal - sizeCompressed) / sizeOriginal) * 100);
-            
+
+            document.getElementById('compressionImageTitle').textContent = result.keptOriginal
+              ? 'Already optimized: original kept'
+              : 'Smaller image ready';
             let reportMsg = `Original size: ${ToolTariUI.formatSize(sizeOriginal)} | Optimized size: ${ToolTariUI.formatSize(sizeCompressed)}.`;
-            if (savings > 0) {
-              reportMsg = `Compressed by ${savings}%! ` + reportMsg;
-            }
-            
+            reportMsg = result.keptOriginal
+              ? 'The result was not smaller, so the download is the original file.'
+              : `Compressed by ${savings}%. ` + reportMsg;
+
             const successDesc = document.querySelector('#successPanel p');
             if (successDesc) {
               successDesc.textContent = reportMsg;

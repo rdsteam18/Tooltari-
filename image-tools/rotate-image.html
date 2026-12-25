@@ -1,35 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
+
   <meta charset="UTF-8">
+  <script src="/js/transfer.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Rotate Image Online Free - Flip Image Orientation - ToolTari</title>
-  <meta name="description" content="Rotate JPG, PNG, and WebP images online for free. Adjust page orientation degrees client-side inside your browser for total file security.">
+  <title>Rotate an Image by 90, 180 or 270 Degrees | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
 
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Rotate an image in quarter turns, preview its orientation and download a new copy.">
+  <link rel="canonical" href="https://tooltari.netlify.app/image-tools/rotate-image">
+  <meta property="og:title" content="Rotate an Image by 90, 180 or 270 Degrees | ToolTari">
+  <meta property="og:description" content="Rotate an image in quarter turns, preview its orientation and download a new copy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/image-tools/rotate-image">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Rotate Image Online Free",
-    "description": "Rotate JPG, PNG, and WebP images 90, 180, or 270 degrees locally.",
-    "url": "https://tooltari.netlify.app/image-tools/rotate-image",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "All platforms",
-    "browserRequirements": "Requires JavaScript.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    }
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Rotate an Image by 90, 180 or 270 Degrees","description":"Rotate an image in quarter turns, preview its orientation and download a new copy.","url":"https://tooltari.netlify.app/image-tools/rotate-image","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript."}
   </script>
-  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
 </head>
 <body class="theme-image">
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -38,21 +32,25 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="tool-workspace">
-    
+
     <div class="breadcrumb">
       <a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Image Tools</span> <i class="fa-solid fa-chevron-right"></i> <span>Rotate Image</span>
     </div>
@@ -70,15 +68,7 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="3175027470"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <div id="uploadPanel" class="dropzone dropzone-theme-image">
       <div class="dropzone-icon"><i class="fa-solid fa-file-image"></i></div>
@@ -95,7 +85,7 @@
         <label>Selected Image File</label>
         <div class="file-list" id="fileList"></div>
       </div>
-      
+
       <div class="tool-settings">
         <div class="setting-group">
           <label for="rotateAngle">Rotation Degrees</label>
@@ -105,12 +95,12 @@
             <option value="270">90° Counter-Clockwise (270°)</option>
           </select>
         </div>
-        
+
         <div class="alert-error" id="errorAlert" style="display:none">
           <i class="fa-solid fa-circle-exclamation"></i> <span id="errorMessage"></span>
         </div>
       </div>
-      
+
       <button id="btnActionTrigger" class="btn-action-trigger">
         <i class="fa-solid fa-arrows-rotate"></i> Rotate Image Now
       </button>
@@ -137,15 +127,7 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="6733596163"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <article class="tool-info-article">
       <div class="info-block">
@@ -187,16 +169,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -208,7 +190,7 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/image-engine.js"></script>
-  
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const trigger = document.getElementById('btnActionTrigger');
@@ -229,7 +211,7 @@
             const result = await ToolTariImageEngine.rotateImage(files[0], angle, (percent, msg) => {
               ToolTariUI.showProgress(percent, msg);
             });
-            
+
             const downloadUrl = URL.createObjectURL(result.blob);
             ToolTariUI.showSuccess(downloadUrl, result.filename);
           } catch (err) {
