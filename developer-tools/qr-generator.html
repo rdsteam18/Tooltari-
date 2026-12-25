@@ -1,38 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>QR Code Generator Online Free - ToolTari</title>
-  <meta name="description" content="Generate QR codes online for free. Convert URLs and text to downloadble QR code graphics client-side in browser RAM for total safety.">
+  <title>Generate a QR Code for a Link or Text | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
 
   <!-- CDN QR Code Generation Script -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/davidshimjs-qrcodejs/1.0.0/qrcode.min.js"></script>
 
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Create a QR code for a URL or a short piece of text and download the PNG.">
+  <link rel="canonical" href="https://tooltari.netlify.app/developer-tools/qr-generator">
+  <meta property="og:title" content="Generate a QR Code for a Link or Text | ToolTari">
+  <meta property="og:description" content="Create a QR code for a URL or a short piece of text and download the PNG.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/developer-tools/qr-generator">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "QR Code Generator Online Free",
-    "description": "Convert links or text to custom QR code images locally in browser.",
-    "url": "https://tooltari.netlify.app/developer-tools/qr-generator",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "All modern operating systems",
-    "browserRequirements": "Requires JavaScript.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    }
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Generate a QR Code for a Link or Text","description":"Create a QR code for a URL or a short piece of text and download the PNG.","url":"https://tooltari.netlify.app/developer-tools/qr-generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript."}
   </script>
-  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
 </head>
 <body class="theme-dev">
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -41,21 +34,25 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="tool-workspace">
-    
+
     <div class="breadcrumb">
       <a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Developer Tools</span> <i class="fa-solid fa-chevron-right"></i> <span>QR Code Generator</span>
     </div>
@@ -73,30 +70,22 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="3175027470"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <!-- Interface Workspace -->
     <div class="processing-dashboard" style="max-width:600px; margin: 0 auto;">
       <div class="setting-group">
         <label for="qrInputText">Enter Text or URL Link</label>
-        <input type="text" id="qrInputText" class="setting-input" placeholder="e.g. https://tooltari.netlify.app" value="https://tooltari.netlify.app">
+        <input type="text" id="qrInputText" class="setting-input" maxlength="700" placeholder="e.g. https://tooltari.netlify.app">
       </div>
-      
+
       <button id="btnActionTrigger" class="btn-action-trigger" style="background-color:var(--accent); box-shadow:0 4px 10px rgba(139,92,246,0.15)">
         <i class="fa-solid fa-qrcode"></i> Generate QR Code Now
       </button>
 
       <!-- Canvas holder -->
       <div id="qrcode-canvas-container"></div>
-      
+
       <div id="successPanel" style="display:none; text-align:center; margin-top:1rem;">
         <button id="btnSaveQR" class="btn-download" style="background-color:#10b981; font-size:0.95rem; padding:0.6rem 1.5rem;"><i class="fa-solid fa-download"></i> Save QR Image</button>
       </div>
@@ -106,15 +95,7 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="6733596163"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <article class="tool-info-article">
       <div class="info-block">
@@ -156,16 +137,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -177,7 +158,7 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/utility-engine.js"></script>
-  
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const trigger = document.getElementById('btnActionTrigger');
@@ -189,9 +170,10 @@
       async function buildQR() {
         ToolTariUI.hideError();
         const val = inputEl.value.trim();
-        if (!val) {
-          ToolTariUI.showError('Please type some text or URL.');
-          successBlock.style.display = 'none';
+        successBlock.style.display = 'none';
+        canvasContainer.replaceChildren();
+        if (!val || new TextEncoder().encode(val).length > 700) {
+          ToolTariUI.showError('Enter a short link or text (up to 700 UTF-8 bytes).');
           return;
         }
 
@@ -200,9 +182,11 @@
             width: 200,
             height: 200
           });
-          
+
+          canvasContainer.querySelector('img')?.setAttribute('alt', 'Generated QR code');
+          canvasContainer.querySelector('canvas')?.setAttribute('aria-label', 'Generated QR code');
           successBlock.style.display = 'block';
-          ToolTariUI.addHistoryEntry('QR Code Generator', val.length > 30 ? val.substring(0, 30) + '...' : val, 'Generated QR Code Image');
+          ToolTariUI.addHistoryEntry('QR Code Generator');
         } catch (err) {
           ToolTariUI.showError(err.message || 'Failed to construct QR image.');
           successBlock.style.display = 'none';
@@ -215,27 +199,18 @@
 
       if (saveBtn) {
         saveBtn.addEventListener('click', () => {
-          const img = canvasContainer.querySelector('img');
-          if (img) {
-            const anchor = document.createElement('a');
-            anchor.href = img.src;
-            anchor.download = 'tooltari_qrcode.png';
-            anchor.click();
-          } else {
-            // Check canvas element fallback
-            const cvs = canvasContainer.querySelector('canvas');
-            if (cvs) {
-              const anchor = document.createElement('a');
-              anchor.href = cvs.toDataURL('image/png');
-              anchor.download = 'tooltari_qrcode.png';
-              anchor.click();
-            }
+          const canvas = canvasContainer.querySelector('canvas');
+          if (!canvas) {
+            ToolTariUI.showError('Generate a QR code before downloading.');
+            return;
           }
+          const anchor = document.createElement('a');
+          anchor.href = canvas.toDataURL('image/png');
+          anchor.download = ToolTariUI.makeDownloadName(null, 'QR_Code.png');
+          anchor.click();
         });
       }
 
-      // Generate a default code on load
-      setTimeout(buildQR, 300);
     });
   </script>
 </body>

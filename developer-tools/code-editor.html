@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
+
   <meta charset="UTF-8">
+  <script src="/js/transfer.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Online Code Editor - Edit HTML, CSS, JS, Python - ToolTari</title>
-  <meta name="description" content="A powerful online code editor. Write and edit HTML, CSS, JavaScript, Python, and JSON client-side inside your browser with syntax highlighting.">
+  <title>Online Code Editor | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
   <style>
@@ -58,11 +59,38 @@
       overflow: hidden;
       box-shadow: var(--shadow-sm);
     }
+    .plain-editor {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 18rem;
+      padding: 1rem;
+      color: #f8fafc;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: .5rem;
+      font: 1rem/1.5 monospace;
+    }
+    .plain-editor.light-editor {
+      color: #0f172a;
+      background: #fff;
+    }
+    [hidden] { display: none !important; }
   </style>
-  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Open, edit and download source files in ToolTari’s editor. Syntax highlighting is available when the editor library loads.">
+  <link rel="canonical" href="https://tooltari.netlify.app/developer-tools/code-editor">
+  <meta property="og:title" content="Online Code Editor | ToolTari">
+  <meta property="og:description" content="Open, edit and download source files in ToolTari’s editor. Syntax highlighting is available when the editor library loads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/developer-tools/code-editor">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Online Code Editor","description":"Open, edit and download source files in ToolTari’s editor. Syntax highlighting is available when the editor library loads.","url":"https://tooltari.netlify.app/developer-tools/code-editor","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript."}
+  </script>
 </head>
 <body class="theme-dev">
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -71,14 +99,18 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -108,6 +140,7 @@
         <!-- Language Select -->
         <select id="editorLang" class="select-control" aria-label="Language selection">
           <option value="javascript">JavaScript</option>
+          <option value="plaintext">Plain text</option>
           <option value="html">HTML</option>
           <option value="css">CSS</option>
           <option value="python">Python</option>
@@ -131,23 +164,26 @@
       </div>
 
       <!-- Editor Container -->
-      <div id="editorContainer"></div>
-      
+      <label for="plainEditor" id="sourceLabel">Source code</label>
+      <textarea id="plainEditor" class="plain-editor" spellcheck="false"></textarea>
+      <div id="editorContainer" hidden></div>
+      <p id="editorStatus" role="status"></p>
+
       <!-- Alerts -->
       <div class="alert-error" id="errorAlert" style="display:none; margin-top: 1rem;">
         <i class="fa-solid fa-circle-exclamation"></i> <span id="errorMessage"></span>
       </div>
     </div>
-
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="3175027470"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+    <article class="tool-info-article">
+      <section class="info-block">
+        <h2>How do I edit a source file?</h2>
+        <p>Choose its language, select Open File or paste source text, then use Download
+          to save a copy. Changing the language does not replace your text.</p>
+        <h2>Does the editor run my code?</h2>
+        <p>No. It edits and exports source text. Highlighting and some formatting need the
+          editor library; plain editing and downloading still work without it.</p>
+      </section>
+    </article>
   </main>
 
   <footer>
@@ -162,16 +198,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -182,15 +218,13 @@
   </footer>
 
   <script src="/js/main.js"></script>
-  
+
   <!-- Monaco Editor loader -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs/loader.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs/loader.min.js"></script>
   <script>
     const defaultTemplates = {
       javascript: `// JavaScript Code Template\n\nfunction greet(name) {\n  console.log("Hello, " + name + "!");\n}\n\ngreet("ToolTari");`,
-      html: `<!-- HTML Template -->\n<!DOCTYPE html>\n<html>\n<head>\n  <title>My Web Page</title>\n  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
-</head>\n<body>
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>\n  <h1>Hello, ToolTari!</h1>\n</body>\n</html>`,
+      html: `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>ToolTari example</title></head>\n<body><h1>Hello, ToolTari!</h1></body>\n</html>`,
       css: `/* CSS Template */\n\nbody {\n  font-family: sans-serif;\n  background: #f8fafc;\n  color: #0f172a;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}`,
       python: `# Python Code Template\n\ndef greet(name):\n    print(f"Hello, {name}!")\n\ngreet("ToolTari")`,
       json: `{\n  "projectName": "ToolTari Code Workspace",\n  "version": "1.0.0",\n  "description": "Secure client-side coding environments",\n  "private": true\n}`,
@@ -205,113 +239,140 @@
       python: 'py',
       json: 'json',
       typescript: 'ts',
-      markdown: 'md'
+      markdown: 'md',
+      plaintext: 'txt'
     };
 
     document.addEventListener('DOMContentLoaded', () => {
-      const selectLang = document.getElementById('editorLang');
-      const selectTheme = document.getElementById('editorTheme');
-      const btnFormat = document.getElementById('btnFormat');
-      const btnDownload = document.getElementById('btnDownload');
-      const btnClear = document.getElementById('btnClear');
-      const btnUploadTrigger = document.getElementById('btnUploadTrigger');
-      const fileImporter = document.getElementById('fileImporter');
-
-      let currentLang = 'javascript';
-
-      // Load Monaco Editor
-      require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs' } });
-      require(['vs/editor/editor.main'], function () {
-        // Initialize Editor
-        window.editor = monaco.editor.create(document.getElementById('editorContainer'), {
-          value: defaultTemplates.javascript,
-          language: 'javascript',
-          theme: 'vs-dark',
-          automaticLayout: true,
-          fontSize: 14,
-          fontFamily: "'Fira Code', 'Courier New', monospace",
-          minimap: { enabled: true },
-          tabSize: 2
-        });
-
-        // Track when file editor successfully loads
-        ToolTariUI.addHistoryEntry('Code Editor', 'Open empty editor', 'Editor Workspace Loaded');
-
-        // Language change event
-        selectLang.addEventListener('change', () => {
-          currentLang = selectLang.value;
-          const model = window.editor.getModel();
-          monaco.editor.setModelLanguage(model, currentLang);
-          window.editor.setValue(defaultTemplates[currentLang] || '');
-        });
-
-        // Theme change event
-        selectTheme.addEventListener('change', () => {
-          monaco.editor.setTheme(selectTheme.value);
-        });
-
-        // Format action event
-        btnFormat.addEventListener('click', () => {
-          window.editor.getAction('editor.action.formatDocument').run();
-        });
-
-        // Clear editor action
-        btnClear.addEventListener('click', () => {
-          if (confirm('Clear all contents of the editor?')) {
-            window.editor.setValue('');
+      const get = (id) => document.getElementById(id);
+      const selectLang = get('editorLang');
+      const selectTheme = get('editorTheme');
+      const fileImporter = get('fileImporter');
+      const fallback = get('plainEditor');
+      const container = get('editorContainer');
+      const status = get('editorStatus');
+      let editor;
+      let currentLang = selectLang.value;
+      fallback.value = defaultTemplates[currentLang];
+      const read = () => editor ? editor.getValue() : fallback.value;
+      const write = (value) => {
+        if (editor) editor.setValue(value);
+        else fallback.value = value;
+      };
+      const setMode = () => {
+        currentLang = selectLang.value;
+        if (editor) monaco.editor.setModelLanguage(editor.getModel(), currentLang);
+      };
+      const setTheme = () => {
+        fallback.classList.toggle('light-editor', selectTheme.value === 'vs-light');
+        if (editor) monaco.editor.setTheme(selectTheme.value);
+      };
+      selectLang.addEventListener('change', setMode);
+      selectTheme.addEventListener('change', setTheme);
+      get('btnFormat').addEventListener('click', async () => {
+        if (currentLang === 'json') {
+          try {
+            write(JSON.stringify(JSON.parse(read()), null, 2));
+            status.textContent = 'JSON formatted.';
+          } catch {
+            status.textContent = 'This is not valid JSON. Your source was not changed.';
           }
-        });
-
-        // File upload trigger
-        btnUploadTrigger.addEventListener('click', () => {
-          fileImporter.click();
-        });
-
-        fileImporter.addEventListener('change', () => {
-          const file = fileImporter.files[0];
-          if (!file) return;
-
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            window.editor.setValue(e.target.result);
-            
-            // Try to auto-resolve language by file extension
-            const ext = file.name.split('.').pop().toLowerCase();
-            const langEntry = Object.keys(fileExtensions).find(key => fileExtensions[key] === ext);
-            if (langEntry) {
-              selectLang.value = langEntry;
-              currentLang = langEntry;
-              const model = window.editor.getModel();
-              monaco.editor.setModelLanguage(model, currentLang);
-            }
-            
-            ToolTariUI.addHistoryEntry('Code Editor', `Open file: ${file.name}`, `Imported successfully (${file.size} bytes)`);
-          };
-          reader.readAsText(file);
-        });
-
-        // File download action
-        btnDownload.addEventListener('click', () => {
-          const codeVal = window.editor.getValue();
-          if (!codeVal) {
-            ToolTariUI.showError('Editor is empty. Cannot download empty file.');
-            return;
-          }
-
-          const blob = new Blob([codeVal], { type: 'text/plain;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const ext = fileExtensions[currentLang] || 'txt';
-          const filename = `tooltari_script.${ext}`;
-
-          const anchor = document.createElement('a');
-          anchor.href = url;
-          anchor.download = filename;
-          anchor.click();
-
-          // Log to history
-          ToolTariUI.addHistoryEntry('Code Editor', `Download code as ${ext.toUpperCase()}`, `File: ${filename}`);
-        });
+          return;
+        }
+        const action = editor?.getAction('editor.action.formatDocument');
+        if (!action?.isSupported()) {
+          status.textContent = 'Formatting is unavailable for this language in the current editor.';
+          return;
+        }
+        try {
+          await action.run();
+          status.textContent = 'Formatting complete.';
+        } catch {
+          status.textContent = 'Formatting did not finish. You can edit and download the source.';
+        }
       });
+      get('btnClear').addEventListener('click', () => {
+        if (confirm('Clear all contents of the editor?')) write('');
+      });
+      get('btnUploadTrigger').addEventListener('click', () => fileImporter.click());
+      async function openLocalFile(file) {
+        if (!file) return false;
+        try {
+          if (file.size > 2 * 1024 * 1024) throw new Error('Choose a text file under 2 MB.');
+          const text = await file.text();
+          if (text.includes(String.fromCharCode(0))) throw new Error('Choose a plain source or text file.');
+          const ext = file.name.split('.').pop().toLowerCase();
+          const language = Object.keys(fileExtensions).find(key => fileExtensions[key] === ext) ||
+            ({ htm: 'html', markdown: 'markdown' })[ext] || 'plaintext';
+          if (language) {
+            selectLang.value = language;
+            setMode();
+          }
+          write(text);
+          status.textContent = 'File opened in the editor.';
+          return true;
+        } catch (error) {
+          status.textContent = error.message || 'The file could not be opened.';
+          return false;
+        } finally {
+          fileImporter.value = '';
+        }
+      }
+      fileImporter.addEventListener('change', () => openLocalFile(fileImporter.files[0]));
+      fileImporter.addEventListener('tooltari:files', event => {
+        event.detail.handled = true;
+        event.detail.tasks.push(openLocalFile(event.detail.files[0]).then(success => {
+          if (!success) throw new Error('The editor could not read the selected text file.');
+        }));
+      });
+      get('btnDownload').addEventListener('click', () => {
+        const value = read();
+        if (!value) {
+          status.textContent = 'Type or open code before downloading.';
+          return;
+        }
+        const blob = new Blob([value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'tooltari-code.' + fileExtensions[currentLang];
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // Plain editing is usable even if the CDN or its dependent assets do not load.
+      const unavailable = () => {
+        container.hidden = true;
+        status.textContent = 'Using the plain editor. Opening, editing and downloads still work.';
+      };
+      if (typeof window.require !== 'function') {
+        unavailable();
+        return;
+      }
+      window.require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs' } });
+      window.require(['vs/editor/editor.main'], () => {
+        const hadFocus = document.activeElement === fallback;
+        try {
+          container.hidden = false;
+          editor = monaco.editor.create(container, {
+            value: fallback.value,
+            language: currentLang,
+            theme: selectTheme.value,
+            ariaLabel: 'Source code',
+            automaticLayout: true,
+            fontSize: 14,
+            minimap: { enabled: false },
+            tabSize: 2
+          });
+          fallback.hidden = true;
+          get('sourceLabel').hidden = true;
+          if (hadFocus) editor.focus();
+        } catch {
+          unavailable();
+        }
+      }, unavailable);
     });
   </script>
 </body>
