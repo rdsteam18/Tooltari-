@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+User-agent: OAI-Searchbot
+Allow: /
+
 Sitemap: https://tooltari.netlify.app/sitemap.xml

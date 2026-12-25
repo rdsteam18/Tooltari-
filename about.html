@@ -4,14 +4,22 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>About Us - ToolTari</title>
-  <meta name="description" content="Read about the story of ToolTari. We specialize in developing secure, client-side, browser-native file editing and document conversion tools.">
+  <title>About ToolTari | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
-  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Learn which ToolTari features run in your browser and how to choose the right PDF, image, text or developer tool.">
+  <link rel="canonical" href="https://tooltari.netlify.app/about">
+  <meta property="og:title" content="About ToolTari | ToolTari">
+  <meta property="og:description" content="Learn which ToolTari features run in your browser and how to choose the right PDF, image, text or developer tool.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/about">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
 </head>
 <body>
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -20,14 +28,18 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html" class="active">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about" class="active">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -35,18 +47,14 @@
 
   <main class="static-page-layout">
     <h1>About ToolTari</h1>
-    <p>Welcome to <strong>ToolTari</strong>, your primary destination for secure, lightning-fast, and completely private document and image management utility tools. We build tools with a single focal point: <strong>data privacy should never be a premium feature.</strong></p>
-
-    <h2>The Core Philosophy</h2>
-    <p>Traditional utility services require you to upload your sensitive contracts, design assets, receipts, and photos to external servers. Although these sites promise file deletion, your files are processed in the cloud, exposing you to network eavesdropping, leak risks, or third-party usage audits.</p>
-    <p><strong>ToolTari does things differently.</strong> We develop sandboxed client-side JavaScript applications. When you drop a PDF or PNG into our tools, it is processed locally on your computer’s CPU/GPU threads inside browser memory. The data never leaves your system. No server uploads mean zero data transfer delays, zero server processing queues, and 100% data security.</p>
-
-    <h2>Why Trust Us?</h2>
-    <ul>
-      <li><strong>No Server Logs:</strong> Since files do not upload, we cannot see, store, or log any of your documents.</li>
-      <li><strong>Experienced Engineering:</strong> We utilize state-of-the-art WebAssembly compilers and robust libraries like <code>pdf-lib</code> and Canvas contexts to render files perfectly.</li>
-      <li><strong>Subscription-Free:</strong> ToolTari is 100% free with no monthly subscription models, no watermark labels, and no page limitations. We are sustained solely by compliant Google AdSense placements.</li>
-    </ul>
+    <p>ToolTari is a collection of browser tools for PDFs, images, text and source files.
+      Choose a tool and download the result without signing up.</p>
+    <h2>What runs inside your browser?</h2>
+    <p>PDF and image tools process selected files locally. Some tools fetch libraries
+      from content delivery networks. Informational pages may show advertising.</p>
+    <p>The <a href="/developer-tools/compiler">code workspace</a> can edit and download source
+      files; remote execution is unavailable. See the <a href="/privacy">privacy policy</a>
+      for details, including what activity history keeps on your device.</p>
 
     <!-- ADSENSE RECONCILING SLOT -->
     <div class="adsense-slot responsive-slot">
@@ -77,16 +85,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
