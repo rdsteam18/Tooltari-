@@ -1,37 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
+
   <meta charset="UTF-8">
+  <script src="/js/transfer.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Add Page Numbers to PDF Free - Number PDF Pages - ToolTari</title>
-  <meta name="description" content="Add page numbers to your PDF documents online for free. Customize numbering position (top or bottom) and compile securely in browser memory.">
+  <title>Add Page Numbers to a PDF | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Add page numbers to a PDF with your chosen position and download the numbered copy.">
+  <link rel="canonical" href="https://tooltari.netlify.app/pdf-tools/add-page-numbers">
+  <meta property="og:title" content="Add Page Numbers to a PDF | ToolTari">
+  <meta property="og:description" content="Add page numbers to a PDF with your chosen position and download the numbered copy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/pdf-tools/add-page-numbers">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Add Page Numbers to PDF",
-    "description": "Paginate PDF documents locally in browser RAM.",
-    "url": "https://tooltari.netlify.app/pdf-tools/add-page-numbers",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "All modern OS platforms",
-    "browserRequirements": "Requires JavaScript.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    }
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Add Page Numbers to a PDF","description":"Add page numbers to a PDF with your chosen position and download the numbered copy.","url":"https://tooltari.netlify.app/pdf-tools/add-page-numbers","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript."}
   </script>
-  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
 </head>
 <body>
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -40,21 +34,25 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="tool-workspace">
-    
+
     <div class="breadcrumb">
       <a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>PDF Tools</span> <i class="fa-solid fa-chevron-right"></i> <span>Add Page Numbers</span>
     </div>
@@ -72,15 +70,7 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="3175027470"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <div id="uploadPanel" class="dropzone">
       <div class="dropzone-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
@@ -97,7 +87,7 @@
         <label>Selected PDF File</label>
         <div class="file-list" id="fileList"></div>
       </div>
-      
+
       <div class="tool-settings">
         <div class="setting-group">
           <label for="numPosition">Number Position</label>
@@ -106,12 +96,12 @@
             <option value="top">Top Center (Page Headers)</option>
           </select>
         </div>
-        
+
         <div class="alert-error" id="errorAlert" style="display:none">
           <i class="fa-solid fa-circle-exclamation"></i> <span id="errorMessage"></span>
         </div>
       </div>
-      
+
       <button id="btnActionTrigger" class="btn-action-trigger">
         <i class="fa-solid fa-list-ol"></i> Add Page Numbers Now
       </button>
@@ -138,15 +128,7 @@
       </div>
     </div>
 
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="6733596163"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <article class="tool-info-article">
       <div class="info-block">
@@ -188,16 +170,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -209,7 +191,7 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/pdf-engine.js"></script>
-  
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const trigger = document.getElementById('btnActionTrigger');
@@ -230,7 +212,7 @@
             const numberedBlob = await ToolTariPDFEngine.addPageNumbers(files[0], position, (percent, msg) => {
               ToolTariUI.showProgress(percent, msg);
             });
-            
+
             const downloadUrl = URL.createObjectURL(numberedBlob);
             ToolTariUI.showSuccess(downloadUrl, files[0].name.replace(/\.[^/.]+$/, "") + '_numbered.pdf');
           } catch (err) {

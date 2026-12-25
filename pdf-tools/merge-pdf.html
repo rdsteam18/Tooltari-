@@ -1,16 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3097658772821429" crossorigin="anonymous"></script>
+
   <meta charset="UTF-8">
+  <script src="/js/transfer.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  
+
   <!-- SEO Meta -->
-  <title>Merge PDF Online Free - Combine PDF Files - ToolTari</title>
-  <meta name="description" content="Merge multiple PDF files into one document online for free. Drag, drop, and reorder files easily. Processes entirely client-side for 100% security. No registration needed.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://tooltari.netlify.app/pdf-tools/merge-pdf">
-  
+  <title>Merge PDF Files | ToolTari</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/style.css">
 
@@ -19,27 +17,21 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 
   <!-- Schema.org WebApplication Structure (AEO/GEO/LLMO) -->
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="description" content="Combine PDF files into a single document. Add files, arrange their order, then download the result.">
+  <link rel="canonical" href="https://tooltari.netlify.app/pdf-tools/merge-pdf">
+  <meta property="og:title" content="Merge PDF Files | ToolTari">
+  <meta property="og:description" content="Combine PDF files into a single document. Add files, arrange their order, then download the result.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tooltari.netlify.app/pdf-tools/merge-pdf">
+  <meta property="og:image" content="https://tooltari.netlify.app/images/tooltari-social.png">
+  <meta property="og:image:alt" content="ToolTari: PDF, image, text and developer tools">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Merge PDF Online Free",
-    "description": "Combine multiple PDF files into a single document locally in browser memory.",
-    "url": "https://tooltari.netlify.app/pdf-tools/merge-pdf",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "All modern browsers (Windows, macOS, iOS, Android, Linux)",
-    "browserRequirements": "Requires JavaScript and HTML5 canvas capabilities.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    }
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Merge PDF Files","description":"Combine PDF files into a single document. Add files, arrange their order, then download the result.","url":"https://tooltari.netlify.app/pdf-tools/merge-pdf","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript."}
   </script>
-  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
 </head>
 <body>
-  <amp-auto-ads type="adsense" data-ad-client="ca-pub-3097658772821429"></amp-auto-ads>
 
   <header>
     <div class="header-container">
@@ -48,21 +40,25 @@
         <span>ToolTari</span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
-        <i class="fa-solid fa-bars"></i>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"></path>
+          <path class="menu-close" d="m5 5 14 14M19 5 5 19"></path>
+        </svg>
       </button>
       <nav id="mainNav">
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/privacy.html">Privacy</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="tool-workspace">
-    
+
     <div class="breadcrumb">
       <a href="/">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>PDF Tools</span> <i class="fa-solid fa-chevron-right"></i> <span>Merge PDF</span>
     </div>
@@ -82,15 +78,7 @@
     </div>
 
     <!-- ADSENSE HORIZONTAL SLOT 1 -->
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="3175027470"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <!-- Dropzone Panel -->
     <div id="uploadPanel" class="dropzone">
@@ -106,18 +94,19 @@
     <!-- Workspace Dashboard Panel (Active when files selected) -->
     <div id="dashboardPanel" class="processing-dashboard" style="display:none">
       <div class="setting-group">
-        <label>File Merge Queue (Drag items to reorder)</label>
+        <p>File order: drag items or use Move up and Move down.</p>
       </div>
-      
+
       <!-- Reorderable List -->
       <div class="file-list" id="fileList"></div>
-      
+      <button type="button" id="btnAddPdfFiles" class="btn-reset">Add more PDF files</button>
+
       <div class="tool-settings">
         <div class="alert-error" id="errorAlert" style="display:none">
           <i class="fa-solid fa-circle-exclamation"></i> <span id="errorMessage"></span>
         </div>
       </div>
-      
+
       <button id="btnActionTrigger" class="btn-action-trigger">
         <i class="fa-solid fa-object-group"></i> Merge PDFs Now
       </button>
@@ -147,15 +136,7 @@
     </div>
 
     <!-- ADSENSE AD SLOT 2 -->
-    <div class="adsense-slot responsive-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3097658772821429"
-           data-ad-slot="6733596163"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
+
 
     <!-- SEO / AEO Optimized Guide Article -->
     <article class="tool-info-article">
@@ -203,16 +184,16 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Service</a></li>
-          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>About</h4>
         <ul>
-          <li><a href="/about.html">Our Story</a></li>
-          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/about">Our Story</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -224,7 +205,7 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/pdf-engine.js"></script>
-  
+
   <!-- Sortable JS logic integration -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -235,18 +216,14 @@
           handle: '.file-details', // drag by details card area
           onEnd: () => {
             // Re-order UI.selectedFiles index matching DOM cards
-            const items = listEl.querySelectorAll('.btn-remove-file');
+            const items = listEl.querySelectorAll('.file-item');
             const newSelection = [];
             items.forEach(item => {
-              const oldIdx = parseInt(item.getAttribute('data-index'), 10);
+              const oldIdx = Number(item.dataset.index);
               newSelection.push(ToolTariUI.UI.selectedFiles[oldIdx]);
             });
             ToolTariUI.UI.selectedFiles = newSelection;
-            // Redraw remove button data indices
-            const removeButtons = listEl.querySelectorAll('.btn-remove-file');
-            removeButtons.forEach((btn, idx) => {
-              btn.setAttribute('data-index', idx);
-            });
+            ToolTariUI.renderFilesList();
           }
         });
       }
@@ -265,9 +242,9 @@
             const mergedBlob = await ToolTariPDFEngine.mergePDFs(files, (percent, msg) => {
               ToolTariUI.showProgress(percent, msg);
             });
-            
+
             const downloadUrl = URL.createObjectURL(mergedBlob);
-            ToolTariUI.showSuccess(downloadUrl, 'merged_document.pdf');
+            ToolTariUI.showSuccess(downloadUrl, 'Merged_PDF.pdf');
           } catch (err) {
             ToolTariUI.resetWorkspace();
             ToolTariUI.showError(err.message || 'An error occurred while merging your PDF files.');
