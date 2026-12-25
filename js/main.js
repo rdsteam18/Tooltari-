@@ -6,22 +6,24 @@
 (function() {
   'use strict';
 
+  let activeDownloadUrl;
+
   // Global UI Variables
   const UI = {
     selectedFiles: [],
-    
+
     // Core Elements
     hamburger: document.getElementById('hamburgerBtn'),
     mainNav: document.getElementById('mainNav'),
     dropzone: document.getElementById('dropzone') || document.querySelector('.dropzone'),
     fileInput: document.getElementById('fileInput'),
-    
+
     // Panels
     uploadPanel: document.getElementById('uploadPanel'),
     dashboardPanel: document.getElementById('dashboardPanel'),
     progressPanel: document.getElementById('progressPanel'),
     successPanel: document.getElementById('successPanel'),
-    
+
     // Bindings
     fileList: document.getElementById('fileList'),
     progressBarFill: document.getElementById('progressBarFill'),
@@ -31,7 +33,7 @@
     downloadAnchor: document.getElementById('downloadAnchor'),
     errorAlert: document.getElementById('errorAlert'),
     errorMessage: document.getElementById('errorMessage'),
-    
+
     // Clipboard elements
     btnCopy: document.getElementById('btnCopy'),
     copySuccessTip: document.getElementById('copySuccessTip'),
@@ -47,34 +49,57 @@
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   }
 
-  // 1. MOBILE RESPONSIVE HAMBURGER MENU
+  // Build output filenames from a local basename and the actual output extension.
+  function makeDownloadName(originalName, outputName, qualifier = '') {
+    const basename = String(originalName || outputName || 'download').split(/[\\/]/).pop();
+    const extension = /\.([a-z0-9]{1,10})$/i.exec(String(outputName || originalName || ''));
+    const stem = basename.replace(/\.[^.]+$/, '')
+      .normalize('NFC')
+      .replace(/[<>:"|?*\u0000-\u001f\u007f]/g, '_')
+      .replace(/[. ]+$/g, '').trim()
+      .replace(/_ToolTari$/i, '');
+    const safeStem = Array.from(stem || 'download').slice(0, 160).join('');
+    const suffix = /^[a-z0-9_-]{1,40}$/i.test(qualifier) ? '_' + qualifier : '';
+    return safeStem + suffix + '_ToolTari' + (extension ? '.' + extension[1].toLowerCase() : '');
+  }
+
+  // Keep the touch menu, keyboard navigation and assistive technology in sync.
   if (UI.hamburger && UI.mainNav) {
+    UI.hamburger.setAttribute('aria-controls', UI.mainNav.id);
+    const setMenuOpen = (open) => {
+      UI.mainNav.classList.toggle('open', open);
+      UI.hamburger.setAttribute('aria-expanded', String(open));
+
+    };
+    setMenuOpen(false);
     UI.hamburger.addEventListener('click', () => {
-      UI.mainNav.classList.toggle('open');
-      const icon = UI.hamburger.querySelector('i');
-      if (icon) {
-        icon.classList.toggle('fa-bars');
-        icon.classList.toggle('fa-xmark');
+      setMenuOpen(!UI.mainNav.classList.contains('open'));
+    });
+    UI.mainNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && UI.mainNav.classList.contains('open')) {
+        setMenuOpen(false);
+        UI.hamburger.focus();
       }
     });
   }
 
-  // 2. TEXT COPING UTILITIES
+  // Let browsers without clipboard access fall back to manual copying.
   if (UI.btnCopy && UI.resultTextarea) {
-    UI.btnCopy.addEventListener('click', () => {
+    UI.btnCopy.addEventListener('click', async () => {
       UI.resultTextarea.select();
-      UI.resultTextarea.setSelectionRange(0, 99999); // Mobile compatibility
-      
+      UI.resultTextarea.setSelectionRange(0, UI.resultTextarea.value.length);
       try {
-        navigator.clipboard.writeText(UI.resultTextarea.value);
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(UI.resultTextarea.value);
         if (UI.copySuccessTip) {
           UI.copySuccessTip.classList.add('show');
-          setTimeout(() => {
-            UI.copySuccessTip.classList.remove('show');
-          }, 2000);
+          setTimeout(() => UI.copySuccessTip.classList.remove('show'), 2000);
         }
-      } catch (err) {
-        console.error('Failed to copy to clipboard', err);
+      } catch {
+        showError('Automatic copy is unavailable. Copy the selected text manually.');
       }
     });
   }
@@ -82,8 +107,8 @@
   // 3. FILE DROPZONE LISTENERS
   if (UI.dropzone && UI.fileInput) {
     // Open selector on click
-    UI.dropzone.addEventListener('click', () => {
-      UI.fileInput.click();
+    UI.dropzone.addEventListener('click', (event) => {
+      if (event.target !== UI.fileInput) UI.fileInput.click();
     });
 
     // Drag-over styling
@@ -99,7 +124,7 @@
     UI.dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
       UI.dropzone.classList.remove('dragover');
-      
+
       if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
         handleFileSelection(e.dataTransfer.files);
       }
@@ -110,24 +135,42 @@
         handleFileSelection(UI.fileInput.files);
       }
     });
+    UI.fileInput.addEventListener('tooltari:files', event => {
+      const detail = event.detail;
+      detail.handled = true;
+      if (UI.selectedFiles.length) {
+        detail.tasks.push(Promise.reject(new Error('A newer file selection is already open.')));
+        return;
+      }
+      handleFileSelection(detail.files);
+    });
+  }
+
+  const addPdfButton = document.getElementById('btnAddPdfFiles');
+  if (addPdfButton && UI.fileInput) {
+    addPdfButton.addEventListener('click', () => UI.fileInput.click());
   }
 
   // Handle File imports
   function handleFileSelection(filesList) {
     const isMultiAllowed = UI.fileInput.hasAttribute('multiple');
-    
-    if (isMultiAllowed) {
-      for (let i = 0; i < filesList.length; i++) {
-        UI.selectedFiles.push(filesList[i]);
-      }
-    } else {
-      // Single file only
-      UI.selectedFiles = [filesList[0]];
+
+    const nextSelection = isMultiAllowed ? [...UI.selectedFiles, ...filesList] : [filesList[0]];
+    const maxFiles = Number(UI.fileInput.dataset.maxFiles) || null;
+    const maxBytes = Number(UI.fileInput.dataset.maxBytes) || null;
+    const selectionNotice = document.getElementById('fileSelectionNotice');
+    if ((maxFiles && nextSelection.length > maxFiles) ||
+        (maxBytes && nextSelection.reduce((total, file) => total + file.size, 0) > maxBytes)) {
+      if (selectionNotice) selectionNotice.textContent = 'Choose up to 10 images, with a total size of at most 50 MB.';
+      UI.fileInput.value = '';
+      return;
     }
+    if (selectionNotice) selectionNotice.textContent = '';
+    UI.selectedFiles = nextSelection;
 
     renderFilesList();
     hideError();
-    
+
     // Switch UI panels
     if (UI.uploadPanel) UI.uploadPanel.style.display = 'none';
     if (UI.dashboardPanel) {
@@ -136,45 +179,76 @@
     }
   }
 
-  // Render items inside file details list
+  // File names come from the device. Render them as text, not HTML.
   function renderFilesList() {
     if (!UI.fileList) return;
-    UI.fileList.innerHTML = '';
-
+    const canReorder = UI.fileInput?.hasAttribute('multiple') &&
+      window.location.pathname.startsWith('/pdf-tools/merge-pdf');
+    const makeButton = (className, label, faIcon, action) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      const icon = document.createElement('i');
+      icon.className = `fa-solid ${faIcon}`;
+      icon.setAttribute('aria-hidden', 'true');
+      button.appendChild(icon);
+      button.addEventListener('click', action);
+      return button;
+    };
+    UI.fileList.replaceChildren();
     UI.selectedFiles.forEach((file, index) => {
       const item = document.createElement('div');
       item.className = 'file-item';
-      
-      const fileIcon = getFileIcon(file.name);
-      
-      item.innerHTML = `
-        <div class="file-details">
-          <i class="fa-solid ${fileIcon}"></i>
-          <span class="file-name" title="${file.name}">${file.name}</span>
-          <span class="file-size">(${formatSize(file.size)})</span>
-        </div>
-        <button class="btn-remove-file" data-index="${index}" title="Remove file">
-          <i class="fa-solid fa-trash-can"></i>
-        </button>
-      `;
-      
-      UI.fileList.appendChild(item);
-    });
-
-    // Bind remove buttons
-    const removeButtons = UI.fileList.querySelectorAll('.btn-remove-file');
-    removeButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const index = parseInt(btn.getAttribute('data-index'), 10);
+      item.dataset.index = String(index);
+      const details = document.createElement('div');
+      details.className = 'file-details';
+      const icon = document.createElement('i');
+      icon.className = `fa-solid ${getFileIcon(file.name)}`;
+      icon.setAttribute('aria-hidden', 'true');
+      const name = document.createElement('span');
+      name.className = 'file-name';
+      name.title = name.textContent = file.name;
+      const size = document.createElement('span');
+      size.className = 'file-size';
+      size.textContent = `(${formatSize(file.size)})`;
+      details.append(icon, name, size);
+      const controls = document.createElement('div');
+      controls.className = 'file-controls';
+      const shift = (direction, className) => {
+        const next = index + direction;
+        if (!UI.selectedFiles[next]) return;
+        [UI.selectedFiles[index], UI.selectedFiles[next]] =
+          [UI.selectedFiles[next], UI.selectedFiles[index]];
+        renderFilesList();
+        const movedItem = UI.fileList.children[next];
+        const nextControl = movedItem.querySelector('.' + className);
+        (nextControl.disabled ? movedItem.querySelector('.btn-remove-file') : nextControl).focus();
+      };
+      if (canReorder) {
+        const up = makeButton('btn-move-up', `Move ${file.name} up`, 'fa-arrow-up',
+          () => shift(-1, 'btn-move-up'));
+        const down = makeButton('btn-move-down', `Move ${file.name} down`, 'fa-arrow-down',
+          () => shift(1, 'btn-move-down'));
+        up.disabled = index === 0;
+        down.disabled = index === UI.selectedFiles.length - 1;
+        controls.append(up, down);
+      }
+      const remove = makeButton('btn-remove-file', `Remove ${file.name}`, 'fa-trash-can', () => {
         UI.selectedFiles.splice(index, 1);
-        
-        if (UI.selectedFiles.length === 0) {
+        if (!UI.selectedFiles.length) {
           resetWorkspace();
+          UI.dropzone?.querySelector('button')?.focus();
         } else {
           renderFilesList();
+          const next = UI.fileList.children[Math.min(index, UI.fileList.children.length - 1)];
+          next.querySelector('.btn-remove-file').focus();
         }
       });
+      controls.appendChild(remove);
+      item.append(details, controls);
+      UI.fileList.appendChild(item);
     });
   }
 
@@ -193,7 +267,7 @@
       UI.errorMessage.textContent = msg;
       UI.errorAlert.style.display = 'flex';
       UI.errorAlert.classList.add('animate-fade-in');
-      
+
       // Auto scroll to error
       UI.errorAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } else {
@@ -209,9 +283,12 @@
 
   // Reset workspace layout back to dropzone
   function resetWorkspace() {
+    if (activeDownloadUrl) URL.revokeObjectURL(activeDownloadUrl);
+    activeDownloadUrl = null;
+    UI.downloadAnchor?.removeAttribute('href');
     UI.selectedFiles = [];
     if (UI.fileInput) UI.fileInput.value = '';
-    
+
     if (UI.uploadPanel) {
       UI.uploadPanel.style.display = 'block';
       UI.uploadPanel.classList.add('animate-fade-in');
@@ -219,7 +296,7 @@
     if (UI.dashboardPanel) UI.dashboardPanel.style.display = 'none';
     if (UI.progressPanel) UI.progressPanel.style.display = 'none';
     if (UI.successPanel) UI.successPanel.style.display = 'none';
-    
+
     hideError();
   }
 
@@ -227,23 +304,20 @@
     UI.btnReset.addEventListener('click', resetWorkspace);
   }
 
-  // Local storage history logging helper
-  function addHistoryEntry(toolName, inputSummary, resultSummary, status = 'Success') {
+  // Preserve a useful local log without retaining inputs, generated secrets or filenames.
+  function addHistoryEntry(toolName, _inputSummary, _resultSummary, status = 'Success') {
     try {
-      const history = JSON.parse(localStorage.getItem('tooltari_history') || '[]');
-      const newEntry = {
-        id: 'hist_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
-        toolName: toolName,
+      const stored = JSON.parse(localStorage.getItem('tooltari_history') || '[]');
+      const history = Array.isArray(stored) ? stored : [];
+      history.unshift({
+        id: 'hist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 11),
+        toolName,
         timestamp: new Date().toISOString(),
-        input: inputSummary || 'N/A',
-        result: resultSummary || 'N/A',
-        status: status
-      };
-      history.unshift(newEntry);
-      if (history.length > 100) history.pop();
-      localStorage.setItem('tooltari_history', JSON.stringify(history));
-    } catch (e) {
-      console.error('Failed to save history entry', e);
+        status
+      });
+      localStorage.setItem('tooltari_history', JSON.stringify(history.slice(0, 100)));
+    } catch {
+      // Storage can be blocked; the tool result is still usable.
     }
   }
 
@@ -255,26 +329,26 @@
       if (ul) {
         // Clear active classes if we are on a custom page
         const path = window.location.pathname;
-        
+
         // Add Compiler link
         if (!ul.querySelector('a[href*="compiler"]')) {
           const li = document.createElement('li');
           const isCompActive = path.includes('compiler');
-          li.innerHTML = `<a href="/developer-tools/compiler.html" class="${isCompActive ? 'active' : ''}">Compiler</a>`;
+          li.innerHTML = `<a href="/developer-tools/compiler" class="${isCompActive ? 'active' : ''}">Compiler</a>`;
           ul.appendChild(li);
         }
         // Add Code Editor link
         if (!ul.querySelector('a[href*="code-editor"]')) {
           const li = document.createElement('li');
           const isEdActive = path.includes('code-editor');
-          li.innerHTML = `<a href="/developer-tools/code-editor.html" class="${isEdActive ? 'active' : ''}">Code Editor</a>`;
+          li.innerHTML = `<a href="/developer-tools/code-editor" class="${isEdActive ? 'active' : ''}">Code Editor</a>`;
           ul.appendChild(li);
         }
         // Add History link
         if (!ul.querySelector('a[href*="history"]')) {
           const li = document.createElement('li');
           const isHistActive = path.includes('history');
-          li.innerHTML = `<a href="/history.html" class="${isHistActive ? 'active' : ''}">History</a>`;
+          li.innerHTML = `<a href="/history" class="${isHistActive ? 'active' : ''}">History</a>`;
           ul.appendChild(li);
         }
       }
@@ -287,9 +361,11 @@
     showError,
     hideError,
     resetWorkspace,
+    renderFilesList,
     formatSize,
+    makeDownloadName,
     addHistoryEntry,
-    
+
     // Switch visual panels helper
     showProgress(percent, msg) {
       if (UI.dashboardPanel) UI.dashboardPanel.style.display = 'none';
@@ -301,15 +377,18 @@
       if (UI.progressBarFill) UI.progressBarFill.style.width = percent + '%';
     },
 
-    showSuccess(downloadUrl, filename, toolName = 'Unknown Tool', inputSummary = '') {
+    showSuccess(downloadUrl, filename, toolName = 'Unknown Tool') {
       if (UI.progressPanel) UI.progressPanel.style.display = 'none';
       if (UI.successPanel) {
         UI.successPanel.style.display = 'block';
         UI.successPanel.classList.add('animate-slide-up');
       }
+      if (activeDownloadUrl && activeDownloadUrl !== downloadUrl) URL.revokeObjectURL(activeDownloadUrl);
+      activeDownloadUrl = downloadUrl.startsWith('blob:') ? downloadUrl : null;
       if (UI.downloadAnchor) {
         UI.downloadAnchor.href = downloadUrl;
-        UI.downloadAnchor.download = filename || 'tooltari_download';
+        const original = UI.selectedFiles.length === 1 ? UI.selectedFiles[0].name : undefined;
+        UI.downloadAnchor.download = makeDownloadName(original, filename);
       }
 
       // Auto-detect toolName from page header if not passed
@@ -320,19 +399,8 @@
         }
       }
 
-      // Auto-detect inputSummary from selection list if empty
-      if (!inputSummary && UI.selectedFiles && UI.selectedFiles.length > 0) {
-        if (UI.selectedFiles.length === 1) {
-          inputSummary = `${UI.selectedFiles[0].name} (${formatSize(UI.selectedFiles[0].size)})`;
-        } else {
-          inputSummary = `${UI.selectedFiles.length} files`;
-        }
-      }
-
-      // Add to history
       const ext = filename ? filename.split('.').pop().toLowerCase() : '';
-      const resultSummary = filename ? `${filename} (${ext.toUpperCase()})` : 'Compiled File';
-      addHistoryEntry(toolName, inputSummary, resultSummary, 'Success');
+      addHistoryEntry(toolName);
 
       // Check if it's an image and show preview
       if (UI.successPanel && filename) {

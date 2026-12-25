@@ -7,47 +7,42 @@
   'use strict';
 
   const UtilityEngine = {
-    // 1. SECURE PASSWORD GENERATION
+    // Select uniformly with Web Crypto and fail closed if secure randomness is unavailable.
     generatePassword(length = 16, config = {}) {
-      const upperCharset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      const lowerCharset = 'abcdefghijklmnopqrstuvwxyz';
-      const numbersCharset = '0123456789';
-      const symbolsCharset = '!@#$%^&*()_+-=[]{}|;:,.<>?';
-
-      // Support both short names (upper, lower, nums) and long names (uppercase, lowercase, numbers)
-      const hasUpper = config.upper !== undefined ? config.upper : config.uppercase;
-      const hasLower = config.lower !== undefined ? config.lower : config.lowercase;
-      const hasNums = config.nums !== undefined ? config.nums : config.numbers;
-      const hasSymbols = config.symbols !== undefined ? config.symbols : config.symbols;
-
-      let activeCharset = '';
-      if (hasUpper !== false && (hasUpper || config.upper === undefined)) activeCharset += upperCharset;
-      if (hasLower !== false && (hasLower || config.lower === undefined)) activeCharset += lowerCharset;
-      if (hasNums !== false && (hasNums || config.nums === undefined)) activeCharset += numbersCharset;
-      if (hasSymbols !== false && (hasSymbols || config.symbols === undefined)) activeCharset += symbolsCharset;
-
-      if (!activeCharset) {
-        // Fallback if none selected
-        activeCharset = lowerCharset + numbersCharset;
+      const types = [
+        ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', config.upper ?? config.uppercase ?? true],
+        ['abcdefghijklmnopqrstuvwxyz', config.lower ?? config.lowercase ?? true],
+        ['0123456789', config.nums ?? config.numbers ?? true],
+        ['!@#$%^&*()_+-=[]{}|;:,.<>?', config.symbols ?? true]
+      ].filter(([, enabled]) => enabled).map(([chars]) => chars);
+      if (!Number.isInteger(length) || length < 6 || length > 128) {
+        throw new Error('Choose a whole password length between 6 and 128.');
       }
-
-      let password = '';
-      const cryptoObj = window.crypto || window.msCrypto;
-
-      if (cryptoObj && cryptoObj.getRandomValues) {
-        const randomValues = new Uint32Array(length);
-        cryptoObj.getRandomValues(randomValues);
-        for (let i = 0; i < length; i++) {
-          password += activeCharset.charAt(randomValues[i] % activeCharset.length);
-        }
-      } else {
-        // Math.random fallback
-        for (let i = 0; i < length; i++) {
-          password += activeCharset.charAt(Math.floor(Math.random() * activeCharset.length));
-        }
+      if (!types.length) throw new Error('Select at least one character type.');
+      if (!window.crypto?.getRandomValues) {
+        throw new Error('Secure random generation is not available in this browser.');
       }
-
-      return password;
+      const draws = new Uint8Array(256);
+      let offset = draws.length;
+      const chooseIndex = (count) => {
+        const ceiling = Math.floor(256 / count) * count;
+        while (true) {
+          if (offset === draws.length) {
+            window.crypto.getRandomValues(draws);
+            offset = 0;
+          }
+          if (draws[offset] < ceiling) return draws[offset++] % count;
+          offset++;
+        }
+      };
+      const all = types.join('');
+      const chars = types.map(set => set[chooseIndex(set.length)]);
+      while (chars.length < length) chars.push(all[chooseIndex(all.length)]);
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = chooseIndex(i + 1);
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+      return chars.join('');
     },
 
     // Password Strength Evaluator
@@ -77,7 +72,7 @@
     // 2. BASE64 ENCODING AND DECODING
     base64Encode(text) {
       try {
-        return btoa(unescape(encodeURIComponent(text)));
+        return btoa(Array.from(new TextEncoder().encode(text), value => String.fromCharCode(value)).join(''));
       } catch (err) {
         throw new Error('Base64 encoding failed: content contains invalid bytes.');
       }
@@ -85,7 +80,7 @@
 
     base64Decode(encodedText) {
       try {
-        return decodeURIComponent(escape(atob(encodedText)));
+        return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(encodedText), value => value.charCodeAt(0)));
       } catch (err) {
         throw new Error('Invalid Base64 string sequence.');
       }
@@ -96,7 +91,7 @@
       if (typeof window.QRCode === 'undefined') {
         throw new Error('QR code script has not finished loading.');
       }
-      
+
       const config = {
         text: text,
         width: options.width || 256,
@@ -107,8 +102,8 @@
       };
 
       // Clear container and create new QR canvas
-      canvasElement.innerHTML = '';
-      
+      canvasElement.replaceChildren();
+
       return new Promise((resolve) => {
         new window.QRCode(canvasElement, config);
         // Wait slightly for canvas generation
@@ -141,13 +136,13 @@
     analyzeText(text) {
       const charCount = text.length;
       const charNoSpaces = text.replace(/\s/g, '').length;
-      
+
       const wordsArray = text.trim() === '' ? [] : text.trim().split(/\s+/);
       const wordCount = wordsArray.length;
-      
+
       const linesArray = text === '' ? [] : text.split(/\r\n|\r|\n/);
       const lineCount = linesArray.length;
-      
+
       const sentencesArray = text === '' ? [] : text.split(/[.!?]+/).filter(s => s.trim().length > 0);
       const sentenceCount = sentencesArray.length;
 
@@ -170,5 +165,4 @@
   };
 
   window.ToolTariUtilityEngine = UtilityEngine;
-  console.log('ToolTari Utility calculations engine initialized.');
 })();
